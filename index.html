@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>臺灣壽險每週整理</title><style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#EDF2F6;color:#1c2b36;padding:0 16px 110px;max-width:680px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#1B4965,#2a6a8f);color:#fff;border-radius:0 0 28px 28px;margin:0 -16px;padding:34px 24px 26px}
+.hero .kicker{color:#F2B880;font-size:12px;font-weight:800;letter-spacing:3px}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:30px;margin:8px 0 6px}
+.hero .sub{color:#cfe2ee;font-size:14px;line-height:1.7}
+.stats{display:flex;gap:10px;margin-top:18px}
+.stats div{flex:1;background:rgba(255,255,255,.14);border-radius:16px;padding:14px 10px;text-align:center}
+.stats b{font-size:26px;display:block}
+.stats span{font-size:12px;color:#cfe2ee}
+h2.sec{font-size:20px;margin:28px 0 4px;color:#1B4965}
+.range{color:#7a8b96;font-size:13px}
+.card{background:#fff;border:1px solid #D7E3EC;border-radius:20px;padding:20px;margin-top:14px;box-shadow:0 6px 20px rgba(27,73,101,.07)}
+.card h3{font-size:18px;line-height:1.45}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;font-weight:800;margin-bottom:10px}
+.t1{background:#fde8e8;color:#c0392b}.t2{background:#e3eefb;color:#1B4965}.t3{background:#e2f4e8;color:#1e7a45}.t4{background:#f0e6fb;color:#6c3fa0}
+.num{font-size:36px;font-weight:800;color:#1B4965;margin:8px 0 2px}
+.num small{font-size:15px;color:#7a8b96;font-weight:400}
+.detail{display:none;margin-top:12px;color:#43565f;line-height:1.75;font-size:15px}
+.card.open .detail{display:block}
+.more{color:#D9822B;font-size:14px;margin-top:10px;font-weight:800;cursor:pointer}
+.bar-row{margin-top:12px;font-size:14px}
+.bar{height:12px;background:#e6edf2;border-radius:99px;overflow:hidden;margin-top:5px}
+.fill{height:100%;border-radius:99px}
+.timeline{margin-top:14px;border-left:2px solid #D7E3EC;padding-left:18px}
+.timeline .ev{position:relative;padding:8px 0;font-size:15px;line-height:1.6}
+.timeline .ev::before{content:"";position:absolute;left:-24px;top:16px;width:10px;height:10px;border-radius:50%;background:#D9822B}
+.timeline .date{color:#7a8b96;font-size:13px;font-weight:800}
+.official{color:#7a8b96;font-size:13px;line-height:1.7;margin-top:14px;padding:0 4px}
+.learn{background:linear-gradient(135deg,#f4ecfd,#fff)}
+.q{background:#fdf6e3}
+.q p{line-height:1.75;font-size:16px}
+.summary{display:flex;gap:10px;margin-top:14px}
+.summary div{flex:1;background:#fff;border:1px solid #D7E3EC;border-radius:16px;padding:14px;text-align:center;box-shadow:0 6px 20px rgba(27,73,101,.07)}
+.summary b{font-size:28px;display:block;color:#1B4965}
+.summary span{color:#7a8b96;font-size:13px}
+.company{color:#7a8b96;font-size:14px;font-weight:800;margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.tags .tag{margin-bottom:0;background:#eef3f7;color:#43565f}
+.tags .usd{background:#e3eefb;color:#1B4965}.tags .part{background:#f0e6fb;color:#6c3fa0}.tags .health{background:#e2f4e8;color:#1e7a45}
+.intro{line-height:1.7;font-size:15px;color:#2c3e48}
+.pending{opacity:.8}
+.btn{display:block;text-align:center;background:#D9822B;color:#fff;text-decoration:none;border-radius:14px;padding:16px;font-size:17px;font-weight:800;margin-top:24px;box-shadow:0 8px 20px rgba(217,130,43,.35)}
+.foot{color:#7a8b96;font-size:13px;text-align:center;line-height:1.7;margin-top:14px}
+.issue{display:block;text-decoration:none;color:inherit}
+.issue .go{color:#D9822B;font-weight:800;margin-top:10px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid #D7E3EC;display:flex;max-width:680px;margin:0 auto;box-shadow:0 -6px 20px rgba(27,73,101,.08)}
+nav.tabs button{flex:1;background:none;border:none;padding:12px 0 16px;font-size:14px;font-weight:800;color:#7a8b96;cursor:pointer}
+nav.tabs button.on{color:#1B4965;box-shadow:inset 0 3px 0 #D9822B}
+.page{display:none}.page.on{display:block}
+a.src{color:#1B4965}
+</style></head><body>
+<div class="hero"><div class="kicker">TAIWAN LIFE INSURANCE WEEKLY</div>
+<h1>臺灣壽險每週整理</h1>
+<div class="sub">保險業動態＋新商品，每週一更新；每月一期月度彙整。<br>來源：保險局／保發中心／壽險公會／現代保險雜誌，官方原文為準。</div>
+<div class="stats"><div><b>1</b><span>已刊週報</span></div><div><b>20</b><span>每週查核家數</span></div><div><b>週一</b><span>更新日</span></div></div></div>
+<h2 class="sec">最新一期</h2>
+<a class="card issue" href="issues/2026-12-14_12-20.html"><span class="tag t2">週報</span><h3>12/14–12/20：配息評核未拍板、新契約保費創新高、新商品 4 項</h3><div class="num">1.38 兆 <small>前11月新契約保費</small></div><p class="intro">壽險配息評核、台壽／新壽資安、境外保單示警；第一金美元養老、富邦外幣分紅、南山手術醫療。</p><div class="go">閱讀本期 →</div></a>
+<h2 class="sec">檔案館</h2><span class="range">週報</span>
+<a class="card issue" href="issues/2026-12-14_12-20.html"><div class="company">2026-12-21 刊出</div><h3>週報 12/14–12/20</h3><div class="go">閱讀 →</div></a>
+<h2 class="sec">月報</h2>
+<div class="card"><p class="intro">第一期月度彙整將於月底刊出，濃縮當月監理、市場與新商品重點。</p></div>
+<div class="foot">公開資訊整理，不構成投資或投保建議。Excel 附件與音訊版隨聊天室／email 交付。</div>
+</body></html>
