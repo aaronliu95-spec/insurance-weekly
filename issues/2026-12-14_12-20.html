@@ -46,7 +46,7 @@ h2.sec{font-size:20px;margin:28px 0 4px;color:#1B4965}
 .issue{display:block;text-decoration:none;color:inherit}
 .issue .go{color:#D9822B;font-weight:800;margin-top:10px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid #D7E3EC;display:flex;max-width:680px;margin:0 auto;box-shadow:0 -6px 20px rgba(27,73,101,.08)}
-nav.tabs button{flex:1;background:none;border:none;padding:12px 0 16px;font-size:14px;font-weight:800;color:#7a8b96;cursor:pointer}
+nav.tabs button,nav.tabs a{flex:1;background:none;border:none;padding:12px 0 calc(14px + env(safe-area-inset-bottom));font-size:14px;font-weight:800;color:#7a8b96;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit}
 nav.tabs button.on{color:#1B4965;box-shadow:inset 0 3px 0 #D9822B}
 .page{display:none}.page.on{display:block}
 a.src{color:#1B4965}
@@ -103,8 +103,12 @@ a.src{color:#1B4965}
 <button onclick="go(this,'p-products')">商品</button>
 <button onclick="go(this,'p-check')">檢核</button>
 <button onclick="go(this,'p-learn')">導讀</button>
+<a href="../index.html#archive">檔案館</a>
 </nav>
 <script>
-function go(btn,id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');window.scrollTo(0,0);}
+var TABMAP={overview:'p-overview',news:'p-news',products:'p-products',check:'p-check',learn:'p-learn'};
+function go(btn,id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('nav.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');var key=Object.keys(TABMAP).find(k=>TABMAP[k]===id);if(key&&location.hash!=='#'+key){history.replaceState(null,'','#'+key);}window.scrollTo(0,0);}
+function fromHash(){var key=(location.hash||'').replace('#','');var id=TABMAP[key];if(!id)return;var btns=document.querySelectorAll('nav.tabs button');var idx=Object.keys(TABMAP).indexOf(key);if(btns[idx])go(btns[idx],id);}
+window.addEventListener('hashchange',fromHash);fromHash();
 </script>
 </body></html>

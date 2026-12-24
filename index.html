@@ -46,7 +46,8 @@ h2.sec{font-size:20px;margin:28px 0 4px;color:#1B4965}
 .issue{display:block;text-decoration:none;color:inherit}
 .issue .go{color:#D9822B;font-weight:800;margin-top:10px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid #D7E3EC;display:flex;max-width:680px;margin:0 auto;box-shadow:0 -6px 20px rgba(27,73,101,.08)}
-nav.tabs button{flex:1;background:none;border:none;padding:12px 0 16px;font-size:14px;font-weight:800;color:#7a8b96;cursor:pointer}
+nav.tabs button,nav.tabs a{flex:1;background:none;border:none;padding:12px 0 calc(14px + env(safe-area-inset-bottom));font-size:14px;font-weight:800;color:#7a8b96;cursor:pointer;text-align:center;text-decoration:none;font-family:inherit}
+nav.tabs a.on{color:#1B4965;box-shadow:inset 0 3px 0 #D9822B}
 nav.tabs button.on{color:#1B4965;box-shadow:inset 0 3px 0 #D9822B}
 .page{display:none}.page.on{display:block}
 a.src{color:#1B4965}
@@ -57,9 +58,23 @@ a.src{color:#1B4965}
 <div class="stats"><div><b>1</b><span>已刊週報</span></div><div><b>20</b><span>每週查核家數</span></div><div><b>週一</b><span>更新日</span></div></div></div>
 <h2 class="sec">最新一期</h2>
 <a class="card issue" href="issues/2026-12-14_12-20.html"><span class="tag t2">週報</span><h3>12/14–12/20：配息評核未拍板、新契約保費創新高、新商品 4 項</h3><div class="num">1.38 兆 <small>前11月新契約保費</small></div><p class="intro">壽險配息評核、台壽／新壽資安、境外保單示警；第一金美元養老、富邦外幣分紅、南山手術醫療。</p><div class="go">閱讀本期 →</div></a>
-<h2 class="sec">檔案館</h2><span class="range">週報</span>
+<h2 class="sec" id="archive">檔案館</h2><span class="range">週報</span>
 <a class="card issue" href="issues/2026-12-14_12-20.html"><div class="company">2026-12-21 刊出</div><h3>週報 12/14–12/20</h3><div class="go">閱讀 →</div></a>
 <h2 class="sec">月報</h2>
 <div class="card"><p class="intro">第一期月度彙整將於月底刊出，濃縮當月監理、市場與新商品重點。</p></div>
 <div class="foot">公開資訊整理，不構成投資或投保建議。Excel 附件與音訊版隨聊天室／email 交付。</div>
+<nav class="tabs">
+<a href="issues/2026-12-14_12-20.html#overview">總覽</a>
+<a href="issues/2026-12-14_12-20.html#news">動態</a>
+<a href="issues/2026-12-14_12-20.html#products">商品</a>
+<a href="issues/2026-12-14_12-20.html#check">檢核</a>
+<a href="issues/2026-12-14_12-20.html#learn">導讀</a>
+<a class="on" href="#archive">檔案館</a>
+</nav>
+<script>
+// 點檔案館捲到檔案館區；捲動位置決定選取狀態（檔案館區以下亮檔案館，否則不亮）
+(function(){var a=document.querySelector('nav.tabs a[href="#archive"]');var sec=document.getElementById('archive');
+function upd(){var y=sec.getBoundingClientRect().top;if(y<window.innerHeight*0.6){a.classList.add('on')}else{a.classList.remove('on')}}
+window.addEventListener('scroll',upd,{passive:true});upd();})();
+</script>
 </body></html>
