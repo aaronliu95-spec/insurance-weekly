@@ -1,87 +1,314 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>臺灣壽險市場週報 2026-12-19 至 12-28</title>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>臺灣壽險市場週報（2026/12/19–12/28）</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC",sans-serif;background:#eef2f7;color:#16283f}
-header{background:#0d2c52;color:#fff;padding:16px 20px}header h1{margin:0;font-size:23px}header p{margin:4px 0 0;opacity:.85;font-size:13px}
-main{max-width:1080px;margin:0 auto;padding:12px}
-.stats{display:flex;flex-wrap:wrap;gap:8px}
-.stat{background:#fff;border-top:3px solid #177e70;border-radius:8px;padding:8px 14px}.stat b{font-size:22px;color:#0d2c52}.stat span{font-size:12px;color:#52657c;margin-left:6px}
-.panel{background:#fff;border-radius:8px;padding:14px;margin-top:12px}h2{font-size:17px;margin:0 0 10px;color:#0d2c52;border-left:4px solid #177e70;padding-left:8px}
-h3.cat{font-size:15px;color:#fff;background:#0d2c52;border-radius:6px;padding:7px 10px;margin:16px 0 6px}
-.bar{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:3px 0;cursor:pointer;font-size:13px;text-align:left}
-.bar span{width:170px;flex:none}.bar i{display:block;height:14px;background:#1b5fa8;border-radius:3px;min-width:8px}.bar:hover i{background:#177e70}
-.filters{display:flex;flex-wrap:wrap;gap:8px}.filters input,.filters select{padding:8px;border:1px solid #b9c6d6;border-radius:6px;font-size:14px}
-.filters button{padding:8px 14px;border:0;border-radius:6px;background:#0d2c52;color:#fff;cursor:pointer}
-.sum{padding:8px 4px;border-bottom:1px solid #e3eaf2}
-.sum a{color:#0d2c52;font-weight:600;text-decoration:none;font-size:14.5px}.sum a:hover{color:#177e70}
-.meta{font-size:12px;color:#52657c;margin:2px 0}
-.sum p,.ev p{margin:4px 0;font-size:13.5px;line-height:1.6}
-.ev{border-bottom:1px solid #e3eaf2;padding:10px 4px}
-.ev h4{margin:0 0 2px;font-size:15px;color:#0d2c52}
-.ev button{background:none;border:0;color:#1b5fa8;cursor:pointer;font-size:13px;padding:2px 0}
-.detail{display:none}.detail.open{display:block}
-.src a{color:#1b5fa8;font-size:13px;margin-right:12px;word-break:break-all}
-.note{font-size:12px;color:#52657c;line-height:1.6}
-@media(max-width:640px){header h1{font-size:19px}.bar span{width:128px}}
-</style></head><body>
-<header><h1>臺灣壽險市場週報</h1><p>涵蓋期間：2026-12-19 至 2026-12-28｜報告日期：2026-12-28｜新聞蒐集與事實彙整</p></header>
-<main>
-<section class="stats">
-<div class="stat"><b>33</b><span>獨立新聞事件（去重後）</span></div>
-<div class="stat"><b>6</b><span>保險業法規與監理動態</span></div><div class="stat"><b>4</b><span>通路銷售狀況與業績</span></div><div class="stat"><b>6</b><span>新商品上市與商品異動</span></div><div class="stat"><b>5</b><span>公司經營與財務</span></div><div class="stat"><b>12</b><span>其他保險產業新聞</span></div>
-</section>
-<section class="panel"><h2>分類統計（點選篩選）</h2><button class="bar" data-cat="保險業法規與監理動態"><span>保險業法規與監理動態</span><i style="width:50%"></i><b>6</b></button><button class="bar" data-cat="通路銷售狀況與業績"><span>通路銷售狀況與業績</span><i style="width:33%"></i><b>4</b></button><button class="bar" data-cat="新商品上市與商品異動"><span>新商品上市與商品異動</span><i style="width:50%"></i><b>6</b></button><button class="bar" data-cat="公司經營與財務"><span>公司經營與財務</span><i style="width:41%"></i><b>5</b></button><button class="bar" data-cat="其他保險產業新聞"><span>其他保險產業新聞</span><i style="width:100%"></i><b>12</b></button>
-<p class="note">每日事件數：12-19 3件、12-20 3件、12-21 1件、12-22 5件、12-23 7件、12-24 6件、12-25 2件、12-26 1件、12-27 3件、12-28 2件</p>
-<div class="filters">
-<input id="q" type="search" placeholder="關鍵字搜尋">
-<select id="fcat"><option value="">全部分類</option><option>保險業法規與監理動態</option><option>通路銷售狀況與業績</option><option>新商品上市與商品異動</option><option>公司經營與財務</option><option>其他保險產業新聞</option></select>
-<select id="fdate"><option value="">全部日期</option><option>2026-12-19</option><option>2026-12-20</option><option>2026-12-21</option><option>2026-12-22</option><option>2026-12-23</option><option>2026-12-24</option><option>2026-12-25</option><option>2026-12-26</option><option>2026-12-27</option><option>2026-12-28</option></select>
-<select id="fco"><option value="">全部公司</option><option>保誠人壽</option><option>全球人壽</option><option>凱基人壽</option><option>南山人壽</option><option>友邦人壽</option><option>台灣人壽</option><option>國泰人壽</option><option>安達人壽</option><option>富邦人壽</option><option>新光人壽</option><option>玉山人壽</option><option>遠雄人壽</option></select>
-<select id="sort"><option value="cat">分類順序</option><option value="asc">日期由舊到新</option><option value="desc">日期由新到舊</option></select>
-<button id="clear" type="button">清除篩選</button>
-</div><p class="note" id="count"></p></section>
-<section class="panel"><h2>第一部分：本週新聞摘要</h2><div id="summary"></div></section>
-<section class="panel"><h2>第二部分：新聞詳細內容</h2><div id="details"></div></section>
-<section class="panel"><h2>蒐集範圍與限制</h2>
-<p class="note">蒐集範圍：金管會、壽險公會、保發中心公開資訊，中央社、經濟日報、工商時報、聯合新聞網、自由財經等主要財經媒體，及各保險公司官方公告；期間2026-12-19至12-28。現代保險雜誌站內未取得該期間每日重要新聞完整連結；金管會官網未取得保險局新聞稿完整清單；停售商品未查得該期間明確停售公告。無法確認毫無遺漏。同一事件多家報導合併為一件，來源全數保留。法規狀態逐件標示：現行規定、預告草案、已公告、尚未施行、媒體報導待官方確認。</p></section>
-</main>
+  html { scroll-behavior: smooth; }
+  body { font-family: "Inter", "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: #f8fafc; color: #1e293b; }
+  .prose-story p { margin-bottom: 0.5rem; line-height: 1.65; }
+  .prose-story ul { list-style: disc; padding-left: 1.25rem; margin: 0.35rem 0 0.55rem 0; }
+  .prose-story li { margin-bottom: 0.25rem; line-height: 1.58; }
+  .prose-story code { font-family: ui-monospace, monospace; background: #f1f5f9; padding: 0 4px; border-radius: 3px; font-size: 0.88em; }
+  .highlight-pulse { box-shadow: 0 0 0 3px #0f766e55; transition: box-shadow 0.4s ease; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+  <!-- Editorial Masthead -->
+  <header class="border-t-4 border-[#1b365d] border-b border-slate-300 pt-4 pb-3 mb-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-[#1b365d] tracking-wide">臺灣壽險市場週報</h1>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1">2026 年 12 月 19 日至 12 月 28 日 ｜ 共 21 則獨立新聞事件</p>
+    </div>
+    <div class="text-xs text-slate-600 sm:text-right leading-relaxed">
+      <div>分類摘要 → 分類詳情</div>
+      <div>點選摘要編號可跳轉並展開內文</div>
+    </div>
+  </header>
+
+  <!-- Approved Compact Dashboard: 5 Category KPIs + Full-width Daily Chart ONLY -->
+  <section class="bg-white border border-slate-200 rounded-lg p-3.5 sm:p-4 shadow-sm mb-5 space-y-3.5">
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="kpiGrid"></div>
+    <div class="border border-slate-100 rounded-md p-3 bg-slate-50/50">
+      <div class="flex items-center justify-between mb-1.5">
+        <h2 class="text-xs font-bold text-[#1b365d]">每日新聞事件數（12/19–12/28，點擊長條篩選）</h2>
+        <button id="clearDateChip" type="button" class="hidden text-[11px] text-[#0f766e] font-semibold hover:underline">顯示全部日期</button>
+      </div>
+      <div class="relative h-40">
+        <canvas id="dailyChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compact Search & Filter Bar -->
+  <section class="bg-white border border-slate-200 rounded-lg p-3 shadow-sm mb-6 flex flex-wrap items-center gap-2">
+    <input id="searchInput" type="text" placeholder="搜尋關鍵字（標題、公司、商品…）"
+      class="flex-1 min-w-[180px] px-3 py-1.5 text-sm border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
+    <select id="catFilter" class="px-2.5 py-1.5 text-sm border border-slate-300 rounded-md bg-white">
+      <option value="">全部分類</option>
+    </select>
+    <select id="sortSelect" class="px-2.5 py-1.5 text-sm border border-slate-300 rounded-md bg-white">
+      <option value="desc">類內日期：新 → 舊</option>
+      <option value="asc">類內日期：舊 → 新</option>
+    </select>
+    <button id="clearBtn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-[#1b365d] text-white hover:opacity-90">清除篩選</button>
+  </section>
+
+  <!-- PART 1: CATEGORY SUMMARIES -->
+  <section id="part-summary" class="mb-10">
+    <h2 class="text-lg font-bold text-[#1b365d] border-b-2 border-[#1b365d] pb-1.5 mb-3">第一部分：本週新聞摘要</h2>
+    <div id="summaryContainer" class="space-y-5"></div>
+  </section>
+
+  <!-- PART 2: NATURAL EDITORIAL DETAILS (DEFAULT COLLAPSED) -->
+  <section id="part-details" class="mb-8">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#0f766e] pb-1.5 mb-3">
+      <h2 class="text-lg font-bold text-[#0f766e]">第二部分：新聞詳細內容</h2>
+      <div class="flex items-center gap-2 text-xs">
+        <button id="expandAllBtn" type="button" class="px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium">全部展開</button>
+        <button id="collapseAllBtn" type="button" class="px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium">全部收合</button>
+      </div>
+    </div>
+    <div id="detailsContainer" class="space-y-5"></div>
+  </section>
+
+  <!-- Footer Note -->
+  <footer class="border-t border-slate-300 pt-4 text-xs text-slate-500 leading-relaxed">
+    <strong>蒐集範圍與資料說明：</strong>本週報整理 2026/12/19–12/28 期間金管會、壽險公會、保發中心公開資訊及主要財經媒體與《現代保險》雜誌報導，同一事件多媒體報導均已合併計算。部分官網及媒體頁面因存取權限或驗證碼限制未能自動讀取全文；高雄亞灣財管專區於本期間未見新公告。
+  </footer>
+
+</div>
+
 <script>
-const EV=[{"d": "2026-12-19", "cat": "法規與監理", "t": "計程車第三人責任保險自12月19日起強制投保（產險）", "co": [], "s": "計程車客運業者自12月19日起除旅客責任保險外須投保汽車第三人責任保險，最低額度每一人傷害150萬元、每一事故傷害合計300萬元、每一事故財產損失20萬元。", "x": "未依規定投保依公路法第65條處3,000元以上3萬元以下罰鍰。保發中心設計計程車專用汽車第三人責任保險，產險公司不得拒保；專用保單自負額首次出險3,000元、第二次5,000元、第三次（含）以後8,000元。狀態：已生效規定。", "src": [["自由財經", "https://ec.ltn.com.tw/article/breakingnews/5677460"], ["富邦產險", "https://www.fubon.com/insurance/b2c/content/prod_taxi/index.html"]], "cat5": "保險業法規與監理動態", "no": 1}, {"d": "2026-12-22", "cat": "法規與監理", "t": "金管會研擬預告修正保險商品銷售前程序作業準則11條（預告草案，尚未施行）", "co": [], "s": "金管會12月22日發布新聞稿，研擬保險商品銷售前程序作業準則部分條文修正草案，將於近期依法辦理預告；現行條文32條、本次修正11條。狀態：預告草案，尚未施行，草案總說明與條文對照表原文截至12月28日未取得。", "x": "新聞稿重點：弱勢客戶影響評估（第6、22、24條）；費率釐訂引用經驗資料放寬（第8、9條）。保險局副局長蔡火炎記者會說明（媒體報導）：符合精算原理並提出未來發生率合理假設者，不受過去3至5年經驗資料限制；核准改備查取消每年6、12月底申請2次限制、獎勵期間6個月延至1年、資本適足率看最近一期達法定標準1.25倍；各通路別費用適足性拆開檢視、剩餘不可跨通路流用，送審列各通路佣金比例，沒做好監控可依保險法罰60萬至600萬元（條號未載明）。媒體報導預告期60天、最快2027年第一季至3月底上路，此為預估時程，非確定施行日；公報刊登日與預告起訖日未取得官方日期。佣金比例附表屬人身保險商品審查應注意事項另行修正，原文未取得。", "src": [["金管會新聞稿（行政院轉載）", "https://www.ey.gov.tw/Page/88F151FFCE5C741E/b02ca641-785c-414c-9ac8-3853f5e17ba5"], ["中央社", "https://www.cna.com.tw/news/afe/202612220299.aspx"], ["經濟日報", "https://udn.com/news/story/7239/9956328?from=udn-relatednews_ch2"], ["自由財經", "https://ec.ltn.com.tw/article/breakingnews/5680715"]], "cat5": "保險業法規與監理動態", "no": 2}, {"d": "2026-12-22", "cat": "法規與監理", "t": "病人自主權利法修正案三讀通過", "co": [], "s": "立法院12月22日三讀通過病人自主權利法修正案，共修正8條。醫師由「得」改「應」依預立醫療決定執行，配偶親屬不得代為撤回，新增最低意識狀態，見證人由2人改1人，並納入電子文件與電子簽章。", "x": "報導載預立醫療決定簽署人數突破17萬、簽署率低於成年人口1%、一年預立醫療照護諮商量能約3萬人。狀態：已三讀，施行日期以總統公布為準（本輪未查得公布日）。", "src": [["工商時報", "https://www.ctee.com.tw/news/20261222702183-431401"], ["青年日報", "https://www.ydn.com.tw/tw/News/ugC_News_Detail.aspx?ID=653230"]], "cat5": "保險業法規與監理動態", "no": 3}, {"d": "2026-12-22", "cat": "法規與監理", "t": "銀行濫用行為態樣參考清單研擬中", "co": [], "s": "金管會請銀行公會研擬銀行濫用行為態樣參考清單，2026年12月初已呈報草案，報導載力拚2027年上半年實行。狀態：研擬中，尚未施行。", "x": "涵蓋理財、授信、存匯、信用卡、外匯、衍生性商品六大領域，四大禁止態樣為資訊揭露、推薦或招攬、商品適合度、數位干擾。", "src": [["聯合新聞網", "https://udn.com/news/story/7239/9955988?from=udn-catelistnews_ch2"], ["工商時報", "https://www.ctee.com.tw/news/20261223700157-439901"]], "cat5": "保險業法規與監理動態", "no": 4}, {"d": "2026-12-24", "cat": "法規與監理", "t": "凱基人壽遭金管會核處罰鍰240萬元", "co": ["凱基人壽"], "s": "凱基金代子公司凱基人壽公告，凱基人壽辦理業務員涉及挪用保費等重大偶發事件評估作業違反保險法相關規定，經金管會核處罰鍰共240萬元。", "x": "公司公告將依主管機關意見改善。狀態：已裁罰公告。", "src": [["公開資訊觀測站重大訊息（MoneyDJ轉載）", "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=9e3936a7-9357-46a4-b0b8-1e76f3599580"]], "cat5": "保險業法規與監理動態", "no": 5}, {"d": "2026-12-25", "cat": "法規與監理", "t": "保險資金投資健康福祉事業鬆綁配套報導（2026年10月已鬆綁）", "co": [], "s": "自由財經12月25日至26日報導，金管會2026年10月鬆綁保險資金投資健康福祉事業，專案運用、公建及社福投資總額上限由10%拉高至15%。", "x": "私募／創投投資社福事業1.28%優惠風險係數，具控制力者總額以淨值40%為限；住宿型長照機構與日照中心仍未納入。狀態：已鬆綁規定之落地報導，非本期新公告。", "src": [["自由財經", "https://ec.ltn.com.tw/article/breakingnews/5681482"]], "cat5": "保險業法規與監理動態", "no": 6}, {"d": "2026-12-20", "cat": "保費與市場統計", "t": "銀行保險通路前十月新契約保費4,711.2億元，10月單月376.9億元", "co": [], "s": "壽險業銀行保險通路2026年前十月新契約保費收入（含非保險合約）4,711.2億元，超越2025年全年4,053億元；前十月累計占比36.6%。", "x": "10月單月376.9億元、月減16.5%、連續三個月下滑；1月684.3億元（占43.7%）為今年高點。報導推估逐月下滑與金融市場波動有關，此為報導所述原因。", "src": [["經濟日報", "https://udn.com/news/story/7239/9950625?from=udn-catelistnews_ch2"]], "cat5": "通路銷售狀況與業績", "no": 7}, {"d": "2026-12-21", "cat": "保費與市場統計", "t": "前11月21張保單銷售破百億元，合計近5,900億元", "co": ["國泰人壽", "凱基人壽", "富邦人壽"], "s": "工商時報報導，2026年前11月11家壽險共21張保單銷售破百億元、合計近5,900億元，其中投資型17張逾5,300億元。", "x": "國泰人壽5張近2,360億元、月月永溢逾900億元；凱基人壽4張逾750億元；富邦人壽3張逾440億元。統計基礎為壽險公會前11月數據（12月16日公布）。", "src": [["工商時報", "https://www.ctee.com.tw/news/20261222700079-430305"]], "cat5": "通路銷售狀況與業績", "no": 8}, {"d": "2026-12-27", "cat": "保費與市場統計", "t": "保險OIU前10月由虧轉盈，壽險件數27件", "co": ["國泰人壽", "富邦人壽", "新光人壽"], "s": "金管會統計，保險OIU2026年前10月獲利1,971.1萬美元，較2025年同期虧損546.2萬美元由虧轉盈；OIU件數合計400件，其中壽險業27件，整體保費收入3,950.3萬美元。", "x": "壽險27件中國泰人壽20件、富邦人壽5件、新光人壽2件；10月單月OIU獲利179.1萬美元、月減172萬美元。三大境外金融中心前10月稅前盈餘29.84億美元、年增逾8%。", "src": [["中央社", "https://www.cna.com.tw/news/afe/202612270148.aspx"], ["工商時報", "https://www.ctee.com.tw/news/20261227700492-430301"]], "cat5": "通路銷售狀況與業績", "no": 9}, {"d": "2026-12-28", "cat": "保費與市場統計", "t": "2027年壽險新契約保費成長預估與2026年商品結構", "co": ["富邦人壽", "台灣人壽", "新光人壽", "南山人壽"], "s": "經濟日報12月28日報導，2026年壽險新契約保費全年成長逼近五成；富邦人壽與台灣人壽估2027年成長5%至10%，新光人壽估成長10%以上。此為業者預估，非實際統計。", "x": "2026年新契約結構投資型約58%、傳統壽險20%、利變壽險18%。南山人壽表示2027年將推出連結類全委帳戶且具保證最低身故給付的投資型年金，並擴大健康與高齡保障商品（業者表示，尚未上市）。前11月新契約保費1兆3,822.7億元、年增52.7%，為壽險公會12月16日公布數據。", "src": [["經濟日報", "https://udn.com/news/story/7239/9965159"], ["中央社（前11月統計）", "https://www.cna.com.tw/news/afe/202612160221.aspx"]], "cat5": "通路銷售狀況與業績", "no": 10}, {"d": "2026-12-20", "cat": "商品與通路", "t": "銀行通路美元分紅與利變商品整理（四張均為期間前上市）", "co": ["富邦人壽", "保誠人壽", "安達人壽", "全球人壽"], "s": "經濟日報與工商時報12月20日整理銀行通路商品：富邦人壽金享優退外幣分紅終身保險、保誠人壽美好相傳外幣終身壽險（定期給付型）、安達人壽美美盛利美元分紅終身壽險、全球人壽美富長盛利率變動型美元終身壽險。", "x": "四張上市／首賣日為2026年11月30日至12月1日，不屬本期新上市。保誠美好相傳3年繳、最低年繳1.5萬美元、最高投保年齡77歲；安達美美盛利2年繳、分紅比例80%；富邦金享優退3／6年繳、生存金給付年齡30至75歲八種選擇；全球美富長盛躉繳／2年期、最高投保年齡85／83歲。紅利非保證。", "src": [["經濟日報", "https://udn.com/news/story/7239/9950623"], ["工商時報", "https://www.ctee.com.tw/news/20261220700080-439901"]], "cat5": "新商品上市與商品異動", "no": 11}, {"d": "2026-12-20", "cat": "商品與通路", "t": "美元利變壽險生存保險金自選啟動年齡設計整理", "co": ["友邦人壽", "凱基人壽", "國泰人壽"], "s": "經濟日報12月20日整理：友邦人壽萬寶富利可於60至90歲間行使選擇權；凱基人壽基富利可於保險年齡65至80歲啟動生存金；國泰人壽萬年美利可指定65或70歲開始領生存金。", "x": "三張均為既有商品設計整理，報導未載本期上市日期，不計入本期新上市。", "src": [["經濟日報", "https://udn.com/news/story/7239/9950630?from=udn-catelistnews_ch2"]], "cat5": "新商品上市與商品異動", "no": 12}, {"d": "2026-12-22", "cat": "商品與通路", "t": "南山人壽美利保倍5美元利率變動型終身保險（定期給付型）公開推出", "co": ["南山人壽"], "s": "南山人壽12月22日於官網發布推出美利保倍5美元利率變動型終身保險（定期給付型），代碼AYUPL5，備查文號中華民國115年12月19日南壽研字第1150000139號函。美元收付、利率變動型、不分紅。", "x": "保障至保險年齡110歲保單年度末；繳費6／10／20年，投保年齡上限75／70／60歲；前3保單年度身故給付為年繳保險費總和1.06倍、第4年度起為基本保額；第7年度至保險年齡65歲可選擇增值回饋分享金購買增額保險（最高再增基本保額20%）或增額繳清；嚴重阿茲海默氏症、嚴重巴金森氏症額外給付基本保額與累計增額繳清基本保額合計10%；第2至6級失能豁免保費；身故／完全失能可分期給付5至30年。官網僅載洽業務員，未載其他通路；明確銷售起始日未載明。", "src": [["南山人壽官網", "https://www.nanshanlife.com.tw/nanshanlife/product/109/530"], ["中央社財經訊息", "https://www.cna.com.tw/business/chinese/453704"], ["工商時報", "https://www.ctee.com.tw/news/20261223700328-439901"]], "cat5": "新商品上市與商品異動", "no": 13}, {"d": "2026-12-23", "cat": "商品與通路", "t": "台灣人壽新鑫滿滿系列12月23日於中國信託銀行開放申購（待確認）", "co": ["台灣人壽"], "s": "經濟日報與工商時報報導，台灣人壽新鑫滿滿系列攜中國信託商業銀行各分行，12月23日正式開放申購；年金與壽險雙平台、新臺幣與美元雙幣別，連結安聯投信優勢創力美元全權委託帳戶。", "x": "中國信託銀行網站所載批註條款附表列四支正式名稱：台灣人壽新鑫滿滿變額年金保險、新鑫滿滿外幣變額年金保險、新鑫滿滿變額萬能壽險、新鑫滿滿外幣變額萬能壽險。台灣人壽官網商品頁、主約備查文號與商品代碼未取得，支數認定與公開資訊狀態待確認。新臺幣保單第一期保費達1,000萬元以上免收保費費用（報導載）。須與舊系列信鑫滿滿區分。", "src": [["經濟日報", "https://money.udn.com/money/story/5613/9958152"], ["工商時報", "https://www.ctee.com.tw/news/20261223701213-431201"], ["中國信託銀行批註條款", "https://www.ctbcbank.com/content/dam/twrbo/pdf/insurance/TaiwanLife_term_073.pdf"]], "cat5": "新商品上市與商品異動", "no": 14}, {"d": "2026-12-23", "cat": "商品與通路", "t": "保誠人壽華美智富外幣終身壽險（定期給付型）媒體報導推出（待確認）", "co": ["保誠人壽"], "s": "自由財經12月23日、工商時報12月24日報導，華南銀行攜保誠人壽推出華美智富外幣終身壽險（定期給付型），美元收付、分紅綜合型，壽險給付部分分紅、健康險給付項目保費不參加紅利分配。", "x": "報導載嚴重阿茲海默氏症或嚴重巴金森氏症給付基本保險金額15%；第2至6級失能豁免後續保費；身故或完全失能可分期給付；範例7年繳、年繳12萬美元、中分紅假設報酬率5.75%（非保證）。保誠人壽與華南銀行官網商品頁、備查文號、商品代碼、明確開賣日未取得，狀態待確認，不得以報導日期認定上市日。", "src": [["自由財經", "https://ec.ltn.com.tw/article/breakingnews/5681994"], ["工商時報", "https://www.ctee.com.tw/news/20261223701744-430305"]], "cat5": "新商品上市與商品異動", "no": 15}, {"d": "2026-12-27", "cat": "商品與通路", "t": "美元利變型保單宣告利率與2027年保費展望報導", "co": [], "s": "工商時報12月27日報導，2026年12月美元利變型保單最高宣告利率4.42%、2025年同期4.35%；前11月投資型新契約7,945.9億元、年增113%。", "x": "中華信評估2027年壽險總保費成長8%至10%（原始發布2026年12月16日）。利變型保單警語與揭露新規為2026年7月14日公告、2027年1月1日起適用，違規罰60萬至1,200萬元，非12月新法規。", "src": [["工商時報", "https://www.ctee.com.tw/news/20261227700047-439901"], ["中央社（新規原公告）", "https://www.cna.com.tw/news/afe/202607140296.aspx"]], "cat5": "新商品上市與商品異動", "no": 16}, {"d": "2026-12-19", "cat": "公司經營與財務", "t": "央行升息後壽險投資不動產最低收益率門檻估升至2.895%", "co": [], "s": "央行升息半碼後，2027年壽險業投資不動產最低收益率門檻預估由2026年2.72%提高至2.895%；郵局若同步調升半碼，門檻估2.92%。", "x": "門檻公式為最近五年每年元旦郵局2年期小額定期儲金機動利率平均值加5碼。以年租金收入1億元商辦為例，理論收購價由約36.8億元降至約34.5億元（2.895%）或34.2億元（2.92%），報導估出價空間縮小約6%–7%。", "src": [["工商時報", "https://www.ctee.com.tw/news/20261219700040-430601"], ["自由財經", "https://ec.ltn.com.tw/article/breakingnews/5679201"]], "cat5": "公司經營與財務", "no": 17}, {"d": "2026-12-23", "cat": "公司經營與財務", "t": "南山人壽董事會決議購置桃園楊梅倉儲63.5億元", "co": ["南山人壽"], "s": "南山人壽董事會決議以63.5億元向英屬開曼群島商威獅倉儲股份有限公司購置桃園楊梅倉儲。", "x": "土地16筆約7,047坪，建物約20,084坪、地上8層、屋齡約1年，出租率100%。", "src": [["中央社", "https://www.cna.com.tw/news/afe/202612230367.aspx"]], "cat5": "公司經營與財務", "no": 18}, {"d": "2026-12-24", "cat": "公司經營與財務", "t": "台灣人壽總經理莊中慶年底屆齡退休，增派董事自2027年1月1日生效", "co": ["台灣人壽"], "s": "中信金12月24日公告法人股東增派莊中慶擔任台灣人壽董事，自2027年1月1日起生效，任期至2027年10月3日；經濟日報報導莊中慶現任台灣人壽總經理、2026年底屆齡退休。", "x": "公告未載明新任總經理人選，待確認。", "src": [["經濟日報", "https://money.udn.com/money/story/5613/9961100"], ["公開資訊觀測站重大訊息（MoneyDJ轉載）", "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=4c6f0d96-db85-4c82-83b3-339e9b896733"]], "cat5": "公司經營與財務", "no": 19}, {"d": "2026-12-25", "cat": "公司經營與財務", "t": "壽險業養生村與全齡園區布局報導", "co": ["新光人壽", "南山人壽", "台灣人壽"], "s": "自由財經12月25日至26日報導：新板傑仕堡2026年住宿率80%以上，新光人壽整體投資性不動產出租率逾90%；南山人壽長照險保戶約50萬人；台灣人壽校園養生村100間房、預計2027年營運。", "x": "高雄澄清湖BOT總投資上限92.43億元、規劃200間房；台中水湳規劃200至250戶養生宅。", "src": [["自由財經", "https://ec.ltn.com.tw/article/breakingnews/5681488"], ["自由財經", "https://ec.ltn.com.tw/article/paper/1783727"]], "cat5": "公司經營與財務", "no": 20}, {"d": "2026-12-28", "cat": "公司經營與財務", "t": "壽險業不動產投資餘額1兆7,204億元創新高", "co": ["南山人壽", "凱基人壽", "台灣人壽"], "s": "央行統計截至2026年10月底，壽險業不動產投資餘額1兆7,204億元、歷史新高、較去年同期增1,027億元。", "x": "2026年南山人壽、凱基人壽、台灣人壽等指標性開發案投資逾1,300億元；台灣人壽規劃投入336億元樂齡養生宅。", "src": [["經濟日報", "https://udn.com/news/story/7239/9965264"]], "cat5": "公司經營與財務", "no": 21}, {"d": "2026-12-19", "cat": "保險科技", "t": "台北金融科技展：富邦人壽、國泰人壽、凱基人壽、南山人壽展示AI應用", "co": ["富邦人壽", "國泰人壽", "凱基人壽", "南山人壽"], "s": "2026台北金融科技展12月18日至19日舉行。富邦人壽展示AI摘要病歷、理賠文件檢索與智能客服；國泰人壽展示投保、變更、保費授權、理賠、臨櫃五場景人臉辨識。", "x": "凱基人壽12月21日發稿展示文件影像辨識、聲紋辨識、AI語音說明保單權益與保單健檢。南山人壽「黃金眼AI防詐」模型導入客服中心，報導載2026年阻詐金額超過8,100萬元（本輪未取得主要財經媒體完整原文，來源為彙整頁）。", "src": [["工商時報", "https://www.ctee.com.tw/news/20261219700100-439901"], ["中央社財經訊息", "https://www.cna.com.tw/business/chinese/453593"]], "cat5": "其他保險產業新聞", "no": 22}, {"d": "2026-12-22", "cat": "產業動態", "t": "國泰人壽獲聯徵中心金優獎", "co": ["國泰人壽"], "s": "經濟日報12月22日報導，國泰人壽連續十年獲聯徵中心肯定，2026年為唯一獲金優獎的壽險業者。", "x": "報導並載國泰人壽2026年10月開辦抵押權線上塗銷登記服務。", "src": [["經濟日報", "https://money.udn.com/money/story/5613/9955933"]], "cat5": "其他保險產業新聞", "no": 23}, {"d": "2026-12-23", "cat": "保險科技", "t": "InsurLLM台灣保險大語言模型專案啟動，34家業者響應", "co": ["國泰人壽"], "s": "金管會指導、國泰人壽召集，產壽險合計34家響應（含中央再保）。2027年上半年盤點資料權責與評測基準、第3季微調與安全評測、第4季初版交付。", "x": "報導載核心為保險知識理解與風險推演，理賠決策仍由專業人員決定。", "src": [["中央社", "https://www.cna.com.tw/news/afe/202612230343.aspx"]], "cat5": "其他保險產業新聞", "no": 24}, {"d": "2026-12-23", "cat": "理賠與保戶權益", "t": "凱基人壽138個服務據點取得失智友善組織認證", "co": ["凱基人壽"], "s": "凱基人壽全台138個服務據點取得失智友善組織認證，保單指定聯絡人服務擴及全年齡。", "x": "富邦人壽逾400據點加入失智友善組織、凱基人壽完成內外勤失智培訓，為現代保險雜誌12月24日報導內容，併入本件。", "src": [["中央社財經訊息", "https://www.cna.com.tw/business/chinese/453831"]], "cat5": "其他保險產業新聞", "no": 25}, {"d": "2026-12-23", "cat": "理賠與保戶權益", "t": "新光人壽優化保單扣押關懷通知書", "co": ["新光人壽"], "s": "新光人壽優化保單扣押關懷通知書，揭露保單號碼、險種分類、債權人及執行機關聯絡資訊，附介入權說明與申請表。", "x": "截至2026年12月初累計成功辦理306件介入權個案、協助逾450件保單延續保障。", "src": [["自由財經", "https://ec.ltn.com.tw/article/breakingnews/5682017"], ["經濟日報", "https://money.udn.com/money/story/5613/9957369"]], "cat5": "其他保險產業新聞", "no": 26}, {"d": "2026-12-23", "cat": "產業動態", "t": "第十二屆臺灣保險卓越獎開始報名", "co": [], "s": "保發中心第十二屆臺灣保險卓越獎受理報名期間為2026年12月28日至2027年4月9日，參賽佐證為2025至2026年業務作為。", "x": "保發中心董事長黃泓智表示2026年接軌新一代清償能力制度、2027年為厚實經營年（經濟日報12月24日報導12月23日談話）。", "src": [["自由財經", "https://ec.ltn.com.tw/article/breakingnews/5681789"], ["保發中心", "https://www.tii.org.tw/tii/bulletin/pressRelease/000486.html"], ["經濟日報", "https://money.udn.com/money/story/5613/9958982"]], "cat5": "其他保險產業新聞", "no": 27}, {"d": "2026-12-24", "cat": "理賠與保戶權益", "t": "舊醫療險一日手術17項通案融通尚未定案", "co": [], "s": "中央社12月24日報導，衛福部盤點71項手術，17項門診手術與檢驗初步有共識；金管會表示尚未收到17項資料，現行仍個案融通。", "x": "17項為13項手術加4項檢查處置。衛福部與金管會說法不一致，通案標準須待金管會收到資料後與業者及壽險公會討論，狀態：未定案。", "src": [["中央社", "https://www.cna.com.tw/news/afe/202612240339.aspx"]], "cat5": "其他保險產業新聞", "no": 28}, {"d": "2026-12-24", "cat": "保險科技", "t": "遠雄人壽保戶專區改版升級", "co": ["遠雄人壽"], "s": "遠雄人壽保戶專區改版，結合官方LINE快速註冊，新增受益人變更、保單補發、停效六個月內線上復效、電子單據申請，理賠申請整合單一入口。", "x": "另整併登入與交易密碼、線上服務歸戶授權，並列無障礙網頁AAA、多語系與遠距手語、18至80歲網路投保。", "src": [["經濟日報", "https://money.udn.com/money/story/5613/9960824"]], "cat5": "其他保險產業新聞", "no": 29}, {"d": "2026-12-24", "cat": "理賠與保戶權益", "t": "玉山人壽獨立董事訪視第一線服務據點", "co": ["玉山人壽"], "s": "玉山人壽全體獨立董事12月23日赴台北分公司及客服中心，了解友善櫃檯、數位設備、客服應對與臨櫃阻詐通報，12月24日發稿。", "x": "公司2026年12月通過ISO 10002客訴管理系統驗證，獲CSEA卓越客戶服務大獎三項。", "src": [["中央社財經訊息", "https://www.cna.com.tw/business/chinese/454079"]], "cat5": "其他保險產業新聞", "no": 30}, {"d": "2026-12-24", "cat": "產業動態", "t": "全球人壽第12度獲運動推手獎贊助類金質獎", "co": ["全球人壽"], "s": "全球人壽第12度獲運動推手獎贊助類金質獎，2026年協助14支偏鄉小校球隊、11校晉級複賽，近1年體育推廣經費逾1,500萬元。", "x": "", "src": [["經濟日報", "https://money.udn.com/money/story/5613/9960859"], ["自由財經", "https://ec.ltn.com.tw/article/breakingnews/5682947"]], "cat5": "其他保險產業新聞", "no": 31}, {"d": "2026-12-26", "cat": "產業動態", "t": "保發中心總經理詹芳書借調期將屆滿（媒體報導，待官方公告）", "co": [], "s": "經濟日報12月26日報導，保發中心總經理詹芳書借調期即將屆滿（報導載2027年1月）。狀態：媒體報導，官方人事公告未取得。", "x": "報導載保發中心2026年6月協助檢視CSM估算差異、10月成立全齡保險創新工作坊；接任人選未經官方證實。", "src": [["經濟日報", "https://money.udn.com/money/story/5613/9963599"]], "cat5": "其他保險產業新聞", "no": 32}, {"d": "2026-12-27", "cat": "理賠與保戶權益", "t": "高齡金融消費爭議申訴與評議比率統計", "co": [], "s": "立法院預算中心分析2021至2025年高齡金融消費爭議，高齡申訴占整體3.3%至6.5%，進入評議階段高齡案件占整體8.82%至18.32%。", "x": "各業別以保險業為大宗，報導載多屬投資型保單適合度審查衍生之招攬爭議，其次為銀行業。", "src": [["經濟日報", "https://money.udn.com/money/story/5613/9963995"]], "cat5": "其他保險產業新聞", "no": 33}];
-const CATS=["保險業法規與監理動態", "通路銷售狀況與業績", "新商品上市與商品異動", "公司經營與財務", "其他保險產業新聞"];
-const summary=document.getElementById('summary'),details=document.getElementById('details'),count=document.getElementById('count');
-function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function jump(no){const d=document.getElementById('ev'+no);if(!d)return;d.querySelector('.detail').classList.add('open');d.scrollIntoView({behavior:'smooth'})}
-function render(){
- const q=document.getElementById('q').value.trim(),fc=document.getElementById('fcat').value,
- fd=document.getElementById('fdate').value,fco=document.getElementById('fco').value,
- so=document.getElementById('sort').value;
- let rows=EV.filter(e=>(!q||(e.t+e.s+e.x+e.co.join()).includes(q))&&(!fc||e.cat5===fc)&&(!fd||e.d===fd)&&(!fco||e.co.includes(fco)));
- count.textContent='顯示 '+rows.length+' / '+EV.length+' 件';
- let sh='',dh='';
- for(const c of CATS){
-  let g=rows.filter(e=>e.cat5===c);
-  if(!g.length)continue;
-  if(so==='asc')g=[...g].sort((a,b)=>a.d.localeCompare(b.d));
-  if(so==='desc')g=[...g].sort((a,b)=>b.d.localeCompare(a.d));
-  sh+=`<h3 class="cat">${esc(c)}（${g.length} 件）</h3>`;
-  dh+=`<h3 class="cat">${esc(c)}（${g.length} 件）</h3>`;
-  for(const e of g){
-   const src=e.src.map(s=>esc(s[0])).join('、');
-   sh+=`<div class="sum"><a href="#ev${e.no}" onclick="jump(${e.no});return false">${e.no}. ${esc(e.t)}</a>
-    <div class="meta">${e.d}｜${src}</div><p>${esc(e.s)}</p></div>`;
-   dh+=`<article class="ev" id="ev${e.no}"><h4>${e.no}. ${esc(e.t)}</h4>
-    <div class="meta">${e.d}｜${esc(c)}｜${src}</div>
-    <button type="button" onclick="this.nextElementSibling.classList.toggle('open')">展開／收合詳情</button>
-    <div class="detail"><p>${esc(e.s)}</p>${e.x?'<p>'+esc(e.x)+'</p>':''}
-    <p class="src">${e.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])} ↗</a>`).join('')}</p></div></article>`;
-  }
- }
- summary.innerHTML=sh||'<p class="note">無符合條件的新聞。</p>';
- details.innerHTML=dh||'<p class="note">無符合條件的新聞。</p>';
+const EVENTS = [{"id": "A1", "cat_order": 1, "category": "保險業法規與監理動態", "cat_full": "1. 保險業法規與監理動態", "title": "17 項手術與檢查研議商保通案融通理賠", "date": "2026/12/24", "summary": "衛福部盤點 17 項處置盼促成商業保險通案融通理賠，金管會回應尚待取得資料並與公會溝通。", "src_short": "經濟日報（2026/12/24）", "body_html": "<p>衛福部盤點 17 項手術及檢查處置，希望促成商業保險採「通案融通」理賠。金管會回應指出，若相關處置由住院改採門診進行，牽涉個案融通轉為通案融通，可能改變原商品精算假設；業者須重新評估給付增幅、理賠金變化及對營運與清償能力的影響。</p>\n                <p>目前全案尚無正式函釋或修法公告，仍處於跨部會資料蒐集與公會溝通階段。</p>", "body_text": "衛福部盤點 17 項手術及檢查處置，希望促成商業保險採「通案融通」理賠。金管會回應指出，若相關處置由住院改採門診進行，牽涉個案融通轉為通案融通，可能改變原商品精算假設；業者須重新評估給付增幅、理賠金變化及對營運與清償能力的影響。\n目前全案尚無正式函釋或修法公告，仍處於跨部會資料蒐集與公會溝通階段。", "sources": [{"label": "經濟日報（2026/12/24）", "url": "https://money.udn.com/money/story/5613/9961120"}]}, {"id": "A2", "cat_order": 1, "category": "保險業法規與監理動態", "cat_full": "1. 保險業法規與監理動態", "title": "壽險公會公告連假期間保戶服務不中斷", "date": "2026/12/23", "summary": "公告 115 年行憲紀念日及 116 年元旦連假期間之保戶服務聯繫與不中斷措施。", "src_short": "壽險公會（2026/12/23）", "body_html": "<p>中華民國人壽保險商業同業公會發布例行公告，說明 115 年（2026 年）行憲紀念日及 116 年（2027 年）元旦連續假期期間之保戶服務聯繫方式與不中斷措施。</p>", "body_text": "中華民國人壽保險商業同業公會發布例行公告，說明 115 年（2026 年）行憲紀念日及 116 年（2027 年）元旦連續假期期間之保戶服務聯繫方式與不中斷措施。", "sources": [{"label": "壽險公會官網", "url": "https://www.lia-roc.org.tw/"}]}, {"id": "A3", "cat_order": 1, "category": "保險業法規與監理動態", "cat_full": "1. 保險業法規與監理動態", "title": "《病人自主權利法》修正案三讀通過", "date": "2026/12/22", "summary": "立法院三讀修正 8 條條文，強化病人醫療自主權並擴大預立醫療照護諮商制度。", "src_short": "現代保險（2026/12/24）", "body_html": "<p>立法院於 2026 年 12 月 22 日三讀通過《病人自主權利法》部分條文修正案，共修正 8 條，主要涉及強化病人醫療自主權保障及擴大預立醫療照護諮商（ACP）制度。</p>\n                <p>修正案仍待總統公布，實際施行日期尚待確認。</p>", "body_text": "立法院於 2026 年 12 月 22 日三讀通過《病人自主權利法》部分條文修正案，共修正 8 條，主要涉及強化病人醫療自主權保障及擴大預立醫療照護諮商（ACP）制度。\n修正案仍待總統公布，實際施行日期尚待確認。", "sources": [{"label": "現代保險（2026/12/24）", "url": "https://www.rmim.com.tw/news-detail-45550"}]}, {"id": "A4", "cat_order": 1, "category": "保險業法規與監理動態", "cat_full": "1. 保險業法規與監理動態", "title": "金管會預告修正作業準則 11 條", "date": "2026/12/22", "summary": "「保險商品銷售前程序作業準則」修正草案涵蓋創新商品獎勵延長至 1 年、送審與費率鬆綁及通路費用管理，目前尚未施行。", "src_short": "自由財經、經濟日報（2026/12/22）", "body_html": "<p>金管會於 2026 年 12 月 22 日預告修正「保險商品銷售前程序作業準則」共 11 條，預定刊登行政院公報並於金管會網站公布總說明與條文對照表，<strong>目前屬預告修正草案，尚未正式施行</strong>。依保險局副局長蔡火炎說明，主要重點如下：</p>\n                <ul>\n                    <li><strong>創新商品獎勵：</strong>取消核准改備查商品「每年申請 2 次」限制，獎勵期間由現行 6 個月延長至 1 年，並調整最近一期 RBC 衡量基準。</li>\n                    <li><strong>附保證給付投資型商品：</strong>取消申請時須符合特定風險管理機制之條件，以及銷售前須經董事會或常務董事會通過的要求。</li>\n                    <li><strong>送審與費率釐訂：</strong>刪除保障型及高齡化保險推動績效排名後段業者須變更送審方式之規定；引用國內外經驗資料須充分了解內容並取得佐證，同時放寬新商品費率釐訂引用資料規定（媒體報導指出醫療險受影響）。</li>\n                    <li><strong>消費者保護與通路費用：</strong>研發時須評估對弱勢及需特殊協助客戶之影響並納入教育訓練；保險商品管理小組須將「各銷售通路費用適足性分析」及「送審與實際執行一致性分析」納入評估。</li>\n                    <li><strong>文字修正：</strong>已停售且無法調整費率商品之文字由「處理」改為「因應措施」。</li>\n                </ul>\n                <p>媒體引述官員說明預計最快 2027 年第 1 季上路，實際施行日仍視預告意見彙整與發布時程而定。另部分二線網站提及「嚴禁跨通路費用流用、違規最高罰 600 萬元」，該文字未見於自由時報引述官方說明原文，仍待取得正式條文原文核對。</p>", "body_text": "金管會於 2026 年 12 月 22 日預告修正「保險商品銷售前程序作業準則」共 11 條，預定刊登行政院公報並於金管會網站公布總說明與條文對照表，目前屬預告修正草案，尚未正式施行。依保險局副局長蔡火炎說明，主要重點如下：\n                \n                    • 創新商品獎勵：取消核准改備查商品「每年申請 2 次」限制，獎勵期間由現行 6 個月延長至 1 年，並調整最近一期 RBC 衡量基準。\n                    • 附保證給付投資型商品：取消申請時須符合特定風險管理機制之條件，以及銷售前須經董事會或常務董事會通過的要求。\n                    • 送審與費率釐訂：刪除保障型及高齡化保險推動績效排名後段業者須變更送審方式之規定；引用國內外經驗資料須充分了解內容並取得佐證，同時放寬新商品費率釐訂引用資料規定（媒體報導指出醫療險受影響）。\n                    • 消費者保護與通路費用：研發時須評估對弱勢及需特殊協助客戶之影響並納入教育訓練；保險商品管理小組須將「各銷售通路費用適足性分析」及「送審與實際執行一致性分析」納入評估。\n                    • 文字修正：已停售且無法調整費率商品之文字由「處理」改為「因應措施」。\n                \n                媒體引述官員說明預計最快 2027 年第 1 季上路，實際施行日仍視預告意見彙整與發布時程而定。另部分二線網站提及「嚴禁跨通路費用流用、違規最高罰 600 萬元」，該文字未見於自由時報引述官方說明原文，仍待取得正式條文原文核對。", "sources": [{"label": "自由財經（2026/12/22）", "url": "https://ec.ltn.com.tw/article/breakingnews/5680715"}, {"label": "經濟日報／中央社（2026/12/22）", "url": "https://money.udn.com/money/story/5612/9956379"}]}, {"id": "B1", "cat_order": 2, "category": "通路銷售狀況與業績", "cat_full": "2. 通路銷售狀況與業績", "title": "前 11 月壽險百億神單達 21 張", "date": "2026/12/22", "summary": "11 家公司合計賣出近 5,900 億元，追平 2019 年全年紀錄；其中投資型占 17 張、逾 5,300 億元。", "src_short": "工商時報、經濟日報（2026/12/22）", "body_html": "<p>2026 年 1 至 11 月，共有 11 家壽險公司誕生 21 張銷售金額破百億元保單，追平 2019 年全年紀錄，合計貢獻近 5,900 億元新契約保費。商品類型以投資型 17 張（逾 5,300 億元）最多，另含分紅保單 3 張、利變型保單 1 張。</p>\n                <ul>\n                    <li><strong>國泰人壽（5 張）：</strong>合計近 2,360 億元，「月月永溢」逾 900 億元居單張之冠。</li>\n                    <li><strong>凱基人壽（4 張）：</strong>合計逾 750 億元，包括「一生傳富」近 300 億元、「活利鑫動」逾 230 億元、「招財進保」逾 100 億元及分紅「恆給利」。</li>\n                    <li><strong>富邦人壽（3 張）：</strong>合計逾 440 億元，包括「真豐利」逾 200 億元及分紅「智富紅運」「美富紅運」。</li>\n                    <li><strong>玉山人壽（前三商美邦，2 張）：</strong>合計逾 300 億元，「金世紀多利」近 190 億元、「世紀得利」逾 110 億元。</li>\n                    <li><strong>單張前五其他入榜商品：</strong>安聯人壽「吉利發發」逾 530 億元（第 3 名）、南山人壽「鑫月雙享」逾 470 億元（第 4 名）、元大人壽「元元致富」近 330 億元（第 5 名）。</li>\n                </ul>", "body_text": "2026 年 1 至 11 月，共有 11 家壽險公司誕生 21 張銷售金額破百億元保單，追平 2019 年全年紀錄，合計貢獻近 5,900 億元新契約保費。商品類型以投資型 17 張（逾 5,300 億元）最多，另含分紅保單 3 張、利變型保單 1 張。\n                \n                    • 國泰人壽（5 張）：合計近 2,360 億元，「月月永溢」逾 900 億元居單張之冠。\n                    • 凱基人壽（4 張）：合計逾 750 億元，包括「一生傳富」近 300 億元、「活利鑫動」逾 230 億元、「招財進保」逾 100 億元及分紅「恆給利」。\n                    • 富邦人壽（3 張）：合計逾 440 億元，包括「真豐利」逾 200 億元及分紅「智富紅運」「美富紅運」。\n                    • 玉山人壽（前三商美邦，2 張）：合計逾 300 億元，「金世紀多利」近 190 億元、「世紀得利」逾 110 億元。\n                    • 單張前五其他入榜商品：安聯人壽「吉利發發」逾 530 億元（第 3 名）、南山人壽「鑫月雙享」逾 470 億元（第 4 名）、元大人壽「元元致富」近 330 億元（第 5 名）。", "sources": [{"label": "工商時報（2026/12/22）", "url": "https://www.ctee.com.tw/news/20261222700079-439901"}, {"label": "經濟日報（2026/12/22）", "url": "https://money.udn.com/money/story/5613/9954094"}]}, {"id": "B2", "cat_order": 2, "category": "通路銷售狀況與業績", "cat_full": "2. 通路銷售狀況與業績", "title": "前 11 月新契約保費 1.38 兆元、年增 52.7%", "date": "2026/12/21", "summary": "總保費逼近 3 兆元；業者普遍預估 2027 年新契約保費成長率落在 5% 至 10%。", "src_short": "經濟日報（2026/12/24、12/28）", "body_html": "<p>2026 年為會計與清償能力新制接軌首年，前 11 月壽險業新契約保費累計達 1 兆 3,822.7 億元（年增 52.7%），總保費近 3 兆元。保發中心董事長黃泓智於 12 月 23 日受訪時提及，今年整體獲利與保費成長表現均佳。</p>\n                <p>經濟日報 12 月 28 日後續報導指出，全年新契約保費成長逼近五成，投資型保單為主要來源；面對高基期，業者普遍預估 2027 年仍可成長 5% 至 10%。註：先前草稿提及之各險種占比（投資型 58%、傳統 20%、利變 18%），因受瀏覽權限限制未能於本次二次核對原文，暫不列入確認數據。</p>", "body_text": "2026 年為會計與清償能力新制接軌首年，前 11 月壽險業新契約保費累計達 1 兆 3,822.7 億元（年增 52.7%），總保費近 3 兆元。保發中心董事長黃泓智於 12 月 23 日受訪時提及，今年整體獲利與保費成長表現均佳。\n經濟日報 12 月 28 日後續報導指出，全年新契約保費成長逼近五成，投資型保單為主要來源；面對高基期，業者普遍預估 2027 年仍可成長 5% 至 10%。註：先前草稿提及之各險種占比（投資型 58%、傳統 20%、利變 18%），因受瀏覽權限限制未能於本次二次核對原文，暫不列入確認數據。", "sources": [{"label": "經濟日報（2026/12/24）", "url": "https://money.udn.com/money/story/5613/9958982"}, {"label": "經濟日報（2026/12/28）", "url": "https://money.udn.com/money/story/5613/9965159"}]}, {"id": "B3", "cat_order": 2, "category": "通路銷售狀況與業績", "cat_full": "2. 通路銷售狀況與業績", "title": "前 10 月銀保通路新契約保費達 4,711.2 億元", "date": "2026/12/20", "summary": "累計金額（含非保險合約）已提前超越 2025 年全年 4,053 億元，改寫 2022 年以來新高。", "src_short": "經濟日報（2026/12/20）", "body_html": "<p>根據經濟日報報導，2026 年前 10 月壽險業銀行保險通路新契約保費收入（含非保險合約）累計達 4,711.2 億元，提前超越 2025 年全年 4,053 億元水準，創下 2022 年以來新高。因報導原文詳頁受瀏覽權限限制，各通路詳細占比尚待補查。</p>", "body_text": "根據經濟日報報導，2026 年前 10 月壽險業銀行保險通路新契約保費收入（含非保險合約）累計達 4,711.2 億元，提前超越 2025 年全年 4,053 億元水準，創下 2022 年以來新高。因報導原文詳頁受瀏覽權限限制，各通路詳細占比尚待補查。", "sources": [{"label": "經濟日報（2026/12/20）", "url": "https://money.udn.com/money/story/122377/9950625"}]}, {"id": "C1", "cat_order": 3, "category": "新商品上市與商品異動", "cat_full": "3. 新商品上市與商品異動", "title": "南山人壽規劃指數連結型商品（尚未上市）", "date": "2026/12/28", "summary": "媒體報導南山人壽正規劃「指數連結型萬能壽險」與「指數連結型年金保險」，目前無上市公告。", "src_short": "經濟日報（2026/12/28）", "body_html": "<p>經濟日報報導，壽險業者陸續規劃指數型商品，其中南山人壽正規劃「指數連結型萬能壽險」及「指數連結型年金保險」。兩項商品目前均屬規劃階段，尚未取得正式上市公告與商品代碼。</p>", "body_text": "經濟日報報導，壽險業者陸續規劃指數型商品，其中南山人壽正規劃「指數連結型萬能壽險」及「指數連結型年金保險」。兩項商品目前均屬規劃階段，尚未取得正式上市公告與商品代碼。", "sources": [{"label": "經濟日報（2026/12/28）", "url": "https://money.udn.com/money/story/5613/9965160"}]}, {"id": "C2", "cat_order": 3, "category": "新商品上市與商品異動", "cat_full": "3. 新商品上市與商品異動", "title": "保誠人壽華美智富外幣終身壽險（定期給付型）", "date": "2026/12/23", "summary": "攜手華南銀行推出之 7 年期美元分紅保單，嚴重失智等特定疾病額外一次給付基本保額 15%。", "src_short": "工商時報（2026/12/23）、More News（2026/12/25）", "body_html": "<p>華南銀行與保誠人壽合作於全台分行推出美元分紅終身壽險「<strong>保誠人壽華美智富外幣終身壽險（定期給付型）</strong>」，繳費年期為 7 年。若首次罹患符合條款約定之嚴重阿茲海默氏症或嚴重巴金森氏症，按診斷確定當時基本保險金額 15% 一次額外給付，且不影響身故與完全失能既有保障。</p>\n                <p>繳費期間內符合第 2 至第 6 級失能程度者可豁免後續保費，身故或完全失能保險金亦可預先安排分期給付。報導舉例試算採用中分紅假設報酬率 5.75%，屬非保證給付；商品代碼與確切開賣日尚未於檢視報導中揭露。</p>", "body_text": "華南銀行與保誠人壽合作於全台分行推出美元分紅終身壽險「保誠人壽華美智富外幣終身壽險（定期給付型）」，繳費年期為 7 年。若首次罹患符合條款約定之嚴重阿茲海默氏症或嚴重巴金森氏症，按診斷確定當時基本保險金額 15% 一次額外給付，且不影響身故與完全失能既有保障。\n繳費期間內符合第 2 至第 6 級失能程度者可豁免後續保費，身故或完全失能保險金亦可預先安排分期給付。報導舉例試算採用中分紅假設報酬率 5.75%，屬非保證給付；商品代碼與確切開賣日尚未於檢視報導中揭露。", "sources": [{"label": "工商時報（2026/12/23）", "url": "https://www.ctee.com.tw/news/20261223701744-430305"}, {"label": "More News（2026/12/25）", "url": "https://more-news.tw/801815/"}]}, {"id": "C3", "cat_order": 3, "category": "新商品上市與商品異動", "cat_full": "3. 新商品上市與商品異動", "title": "台灣人壽「新鑫滿滿」投資型系列開放申購", "date": "2026/12/23", "summary": "攜手安聯投信推出「優勢創力」美元全委帳戶，已確認 3 支代碼於中國信託銀行各分行開賣。", "src_short": "工商時報、經濟日報（2026/12/23）", "body_html": "<p>台灣人壽推出「新鑫滿滿」投資型系列保單，搭配安聯投信「優勢創力」美元全委帳戶（投資全球 AI 產業與能源類股等，具資產撥回與指定標的再投入機制），於 2026 年 12 月 23 日起在中國信託銀行各分行開放申購。</p>\n                <ul>\n                    <li>台灣人壽新鑫滿滿變額萬能壽險（代碼：<code>NITU2501</code>，新台幣）</li>\n                    <li>台灣人壽新鑫滿滿變額年金保險（代碼：<code>NITA3201</code>，新台幣）</li>\n                    <li>台灣人壽新鑫滿滿外幣變額年金保險（代碼：<code>NIFA3401</code>，美元）</li>\n                </ul>\n                <p>另官網快搜曾出現「台灣人壽新鑫滿滿外幣變額萬能壽險」名稱，但目前尚未核對取得確切代碼；系列商品之附加費用率亦待後續公開資訊揭露。</p>", "body_text": "台灣人壽推出「新鑫滿滿」投資型系列保單，搭配安聯投信「優勢創力」美元全委帳戶（投資全球 AI 產業與能源類股等，具資產撥回與指定標的再投入機制），於 2026 年 12 月 23 日起在中國信託銀行各分行開放申購。\n                \n                    • 台灣人壽新鑫滿滿變額萬能壽險（代碼：NITU2501，新台幣）\n                    • 台灣人壽新鑫滿滿變額年金保險（代碼：NITA3201，新台幣）\n                    • 台灣人壽新鑫滿滿外幣變額年金保險（代碼：NIFA3401，美元）\n                \n                另官網快搜曾出現「台灣人壽新鑫滿滿外幣變額萬能壽險」名稱，但目前尚未核對取得確切代碼；系列商品之附加費用率亦待後續公開資訊揭露。", "sources": [{"label": "工商時報（2026/12/23）", "url": "https://www.ctee.com.tw/news/20261223701213-431201"}, {"label": "經濟日報（2026/12/23）", "url": "https://money.udn.com/money/story/5613/9958152"}, {"label": "現代保險（2026/12/24）", "url": "https://www.rmim.com.tw/news-detail-45550"}]}, {"id": "C4", "cat_order": 3, "category": "新商品上市與商品異動", "cat_full": "3. 新商品上市與商品異動", "title": "南山人壽美利保倍5美元利變型終身保險", "date": "2026/12/22", "summary": "代碼 AYUPL5，提供 6／10／20 年期、最高 75 歲投保，嚴重失智等特定疾病額外給付 10%。", "src_short": "經濟日報（2026/12/22）、工商時報（2026/12/23）", "body_html": "<p>南山人壽推出「<strong>南山人壽美利保倍5美元利率變動型終身保險（定期給付型）</strong>」（代碼：<code>AYUPL5</code>），繳費年期分為 6、10、20 年，最高投保年齡 75 歲，保障至保險年齡 110 歲保單年度末。</p>\n                <p>前 3 個保單年度身故給付為年繳保險費總和 1.06 倍，第 4 保單年度起拉高為基本保額；第 7 保單年度至保險年齡 65 歲可選以增值回饋分享金購買增額保險（最高再增基本保額 20%）或增額繳清保險。針對嚴重阿茲海默氏症與嚴重巴金森氏症，額外給付「基本保額與累計增額繳清保險基本保額」之 10%，保單繼續有效；並含第 2 至第 6 級失能豁免及 5 至 30 年分期定期給付選項。檢視報導未明列專屬銷售通路。</p>", "body_text": "南山人壽推出「南山人壽美利保倍5美元利率變動型終身保險（定期給付型）」（代碼：AYUPL5），繳費年期分為 6、10、20 年，最高投保年齡 75 歲，保障至保險年齡 110 歲保單年度末。\n前 3 個保單年度身故給付為年繳保險費總和 1.06 倍，第 4 保單年度起拉高為基本保額；第 7 保單年度至保險年齡 65 歲可選以增值回饋分享金購買增額保險（最高再增基本保額 20%）或增額繳清保險。針對嚴重阿茲海默氏症與嚴重巴金森氏症，額外給付「基本保額與累計增額繳清保險基本保額」之 10%，保單繼續有效；並含第 2 至第 6 級失能豁免及 5 至 30 年分期定期給付選項。檢視報導未明列專屬銷售通路。", "sources": [{"label": "經濟日報（2026/12/22）", "url": "https://money.udn.com/money/story/5613/9955194"}, {"label": "工商時報（2026/12/23）", "url": "https://www.ctee.com.tw/news/20261223700328-439901"}]}, {"id": "D1", "cat_order": 4, "category": "公司經營與財務", "cat_full": "4. 公司經營與財務", "title": "壽險業不動產投資餘額達 1 兆 7,204 億元創新高", "date": "2026/12/28", "summary": "截至 10 月底年增 1,027 億元；南山人壽 12 月 23 日另以 63.5 億元取得桃園楊梅大型倉儲。", "src_short": "經濟日報（2026/12/28）", "body_html": "<p>央行統計截至 2026 年 10 月底，壽險業不動產投資餘額達 1 兆 7,204 億元，較去年同期增加 1,027 億元並創歷史新高。今年南山、凱基及台灣人壽之指標不動產開發與交易合計已逾 1,300 億元，投資標的延伸至物流倉儲、科技廠辦與公辦都更：</p>\n                <ul>\n                    <li><strong>南山人壽：</strong>12 月 23 日以 63.5 億元取得桃園楊梅「楊梅威獅倉」（約 2 萬坪，具電商租約），加上 9 月以 51.68 億元買進新竹竹北「昌益科技產發園區」一期 A 棟，合計 115.18 億元。</li>\n                    <li><strong>台灣人壽：</strong>11 月獲選台北信義犁和公辦都更案最優申請人（攜手達麗建設規劃投入 336 億元）；2 月與長榮集團旗下企業合作布局桃園航空城約 19 公頃基地（總規模約 500 億元）。</li>\n                    <li><strong>凱基人壽：</strong>今年三案合計約 370 億元，含 9 月 206 億元買進潤泰南港玉成廣場、3 月 63 億元買進楊梅電研路物流中心，以及 1 月 101 億元取得陸軍保養廠 C 基地 70 年地上權。</li>\n                </ul>\n                <p>另業內觀察，國泰人壽與富邦人壽今年較少外部整棟購買，主要聚焦自地委建、危老重建、物流倉儲與海外既有大樓改裝。</p>", "body_text": "央行統計截至 2026 年 10 月底，壽險業不動產投資餘額達 1 兆 7,204 億元，較去年同期增加 1,027 億元並創歷史新高。今年南山、凱基及台灣人壽之指標不動產開發與交易合計已逾 1,300 億元，投資標的延伸至物流倉儲、科技廠辦與公辦都更：\n                \n                    • 南山人壽：12 月 23 日以 63.5 億元取得桃園楊梅「楊梅威獅倉」（約 2 萬坪，具電商租約），加上 9 月以 51.68 億元買進新竹竹北「昌益科技產發園區」一期 A 棟，合計 115.18 億元。\n                    • 台灣人壽：11 月獲選台北信義犁和公辦都更案最優申請人（攜手達麗建設規劃投入 336 億元）；2 月與長榮集團旗下企業合作布局桃園航空城約 19 公頃基地（總規模約 500 億元）。\n                    • 凱基人壽：今年三案合計約 370 億元，含 9 月 206 億元買進潤泰南港玉成廣場、3 月 63 億元買進楊梅電研路物流中心，以及 1 月 101 億元取得陸軍保養廠 C 基地 70 年地上權。\n                \n                另業內觀察，國泰人壽與富邦人壽今年較少外部整棟購買，主要聚焦自地委建、危老重建、物流倉儲與海外既有大樓改裝。", "sources": [{"label": "經濟日報（2026/12/28）", "url": "https://money.udn.com/money/story/5613/9965264"}, {"label": "國泰證券轉載（2026/12/28）", "url": "https://www.cathaysec.com.tw/cathaysec/News/nContent.aspx?NewsDate=20261228&CSeqNO=E9965264"}]}, {"id": "D2", "cat_order": 4, "category": "公司經營與財務", "cat_full": "4. 公司經營與財務", "title": "保發中心總經理詹芳書借調期將屆滿", "date": "2026/12/27", "summary": "將於 2027 年 1 月屆滿；近期支援壽險業 CSM 估算檢視並成立全齡保險創新工作坊。", "src_short": "經濟日報（2026/12/27）", "body_html": "<p>保發中心總經理詹芳書借調期將於 2027 年 1 月屆滿。詹芳書在受訪中說明，這兩年 IFRS 17 與新一代清償能力制度（TIS）接軌期間，保發中心主要發揮智庫功能參與政策研議，包含 2026 年 6 月協助檢視壽險業合約服務邊際（CSM）估算差異及 10 月成立全齡保險創新工作坊；最終監理與政策決策仍由保險局報請金管會決定。</p>", "body_text": "保發中心總經理詹芳書借調期將於 2027 年 1 月屆滿。詹芳書在受訪中說明，這兩年 IFRS 17 與新一代清償能力制度（TIS）接軌期間，保發中心主要發揮智庫功能參與政策研議，包含 2026 年 6 月協助檢視壽險業合約服務邊際（CSM）估算差異及 10 月成立全齡保險創新工作坊；最終監理與政策決策仍由保險局報請金管會決定。", "sources": [{"label": "經濟日報（2026/12/27）", "url": "https://money.udn.com/money/story/5613/9963997"}, {"label": "聯合新聞網（2026/12/27）", "url": "https://udn.com/news/story/7239/9963997"}]}, {"id": "E1", "cat_order": 5, "category": "其他保險產業新聞", "cat_full": "5. 其他保險產業新聞", "title": "中華郵政推 2027 年壽險紓困借款方案", "date": "2026/12/27", "summary": "2027 年 1 月 1 日至 3 月 31 日受理，上限 10 萬元、年息 2.335%、優惠期 3 年。", "src_short": "三立 iNEWS（2026/12/27）、BigGo 財經（2026/12/28）", "body_html": "<p>中華郵政宣布 2027 年郵政壽險保單借款優惠利率紓困方案將於 1 月 1 日起受理至 3 月 31 日。適用對象涵蓋身心障礙者、低收及中低收入戶、特殊境遇家庭，以及因失業、無薪假、減薪或獎金減少致收入下滑的勞工與營收減少之自營業者。</p>\n                <p>符合條件且已繳足 1 年以上保費之有效保單，同一要保人最高可累計新增借款新台幣 10 萬元，享年利率 2.335%、為期 3 年優惠（曾辦理者須先清償舊餘額）；期滿未償還餘額將回復原保單借款利率。</p>", "body_text": "中華郵政宣布 2027 年郵政壽險保單借款優惠利率紓困方案將於 1 月 1 日起受理至 3 月 31 日。適用對象涵蓋身心障礙者、低收及中低收入戶、特殊境遇家庭，以及因失業、無薪假、減薪或獎金減少致收入下滑的勞工與營收減少之自營業者。\n符合條件且已繳足 1 年以上保費之有效保單，同一要保人最高可累計新增借款新台幣 10 萬元，享年利率 2.335%、為期 3 年優惠（曾辦理者須先清償舊餘額）；期滿未償還餘額將回復原保單借款利率。", "sources": [{"label": "三立 iNEWS（2026/12/27）", "url": "https://inews.setn.com/news/1962429"}, {"label": "BigGo 財經（2026/12/28）", "url": "https://finance.biggo.com.tw/news/4e37f8c2-a162-48ce-a2bb-64b7cbb1fdd1"}]}, {"id": "E2", "cat_order": 5, "category": "其他保險產業新聞", "cat_full": "5. 其他保險產業新聞", "title": "高齡金融消費爭議以投資型保單招攬為主", "date": "2026/12/27", "summary": "立法院預算中心指出保險業占比最高，主因適合度審查流於形式及未考量風險承受度。", "src_short": "經濟日報（2026/12/27）", "body_html": "<p>經濟日報報導立法院預算中心指出，近年高齡金融消費爭議申訴及評議比率持續上升，各業別中以保險業為大宗，其次為銀行業。保險業案件多屬投資型保單招攬爭議，主因為第一線業務人員不當招攬、適合度審查流於形式及未考量客戶真實風險承受度；預算中心建議主管機關研謀強化督導審查機制。報導未揭露具體申訴件數與占比數值。</p>", "body_text": "經濟日報報導立法院預算中心指出，近年高齡金融消費爭議申訴及評議比率持續上升，各業別中以保險業為大宗，其次為銀行業。保險業案件多屬投資型保單招攬爭議，主因為第一線業務人員不當招攬、適合度審查流於形式及未考量客戶真實風險承受度；預算中心建議主管機關研謀強化督導審查機制。報導未揭露具體申訴件數與占比數值。", "sources": [{"label": "經濟日報（2026/12/27）", "url": "https://money.udn.com/money/story/5613/9963995"}, {"label": "聯合新聞網（2026/12/27）", "url": "https://udn.com/news/story/7239/9963995"}]}, {"id": "E3", "cat_order": 5, "category": "其他保險產業新聞", "cat_full": "5. 其他保險產業新聞", "title": "新光人壽優化「保單扣押關懷通知書」", "date": "2026/12/24", "summary": "降低保單面臨強制執行時的資訊落差，已協助逾 450 件保單延續保障。", "src_short": "現代保險（2026/12/24）", "body_html": "<p>新光人壽全面優化「保單扣押關懷通知書」，協助保戶在保單面臨強制執行與扣押時及時掌握資訊、避免遭到強制解約，累計已協助逾 450 件保單延續保障。</p>", "body_text": "新光人壽全面優化「保單扣押關懷通知書」，協助保戶在保單面臨強制執行與扣押時及時掌握資訊、避免遭到強制解約，累計已協助逾 450 件保單延續保障。", "sources": [{"label": "現代保險（2026/12/24）", "url": "https://www.rmim.com.tw/news-detail-45550"}]}, {"id": "E4", "cat_order": 5, "category": "其他保險產業新聞", "cat_full": "5. 其他保險產業新聞", "title": "凱基人壽完成全體內外勤失智友善培訓", "date": "2026/12/24", "summary": "因應台灣失智人口增加趨勢，強化保戶服務與職場關懷。", "src_short": "現代保險（2026/12/24）", "body_html": "<p>凱基人壽引述衛福部《長期照顧十年計畫 3.0》推估台灣失智人口十年內將增加約五成，宣布已完成全體內外勤同仁失智友善服務培訓。</p>", "body_text": "凱基人壽引述衛福部《長期照顧十年計畫 3.0》推估台灣失智人口十年內將增加約五成，宣布已完成全體內外勤同仁失智友善服務培訓。", "sources": [{"label": "現代保險（2026/12/24）", "url": "https://www.rmim.com.tw/news-detail-45550"}]}, {"id": "E5", "cat_order": 5, "category": "其他保險產業新聞", "cat_full": "5. 其他保險產業新聞", "title": "富邦人壽逾 400 據點加入失智友善組織", "date": "2026/12/24", "summary": "攜手地方政府推廣認知識能，累計逾 3 萬名員工成為「失智友善天使」。", "src_short": "現代保險（2026/12/24）", "body_html": "<p>富邦人壽宣布全台逾 400 個業務據點加入失智友善組織，攜手地方政府推廣失智認知識能，並有逾 3 萬名員工取得「失智友善天使」資格。</p>", "body_text": "富邦人壽宣布全台逾 400 個業務據點加入失智友善組織，攜手地方政府推廣失智認知識能，並有逾 3 萬名員工取得「失智友善天使」資格。", "sources": [{"label": "現代保險（2026/12/24）", "url": "https://www.rmim.com.tw/news-detail-45550"}]}, {"id": "E6", "cat_order": 5, "category": "其他保險產業新聞", "cat_full": "5. 其他保險產業新聞", "title": "第十二屆「臺灣保險卓越獎」開放報名", "date": "2026/12/28", "summary": "12 月 28 日起至 2027 年 4 月 9 日受理報名，頒獎典禮訂於 2027 年 8 月 31 日舉行。", "src_short": "工商時報（2026/12/23、12/28）", "body_html": "<p>由金管會與消保處指導、保發中心主辦之第十二屆「臺灣保險卓越獎」，自 2026 年 12 月 28 日起至 2027 年 4 月 9 日受理報名，參賽佐證資料以 114 至 115 年完成之業務為主，頒獎典禮訂於 2027 年 8 月 31 日舉行。</p>\n                <p>獎項分為團體獎（保戶服務、人才培訓、資訊應用、風險管理、公益關懷、商品創新等）、政策推展卓越獎 6 項（微型保險、保障型商品、住宅地震保險、強制車險、資訊安全及新興風險保障商品）與個人「終身成就卓越獎」。</p>", "body_text": "由金管會與消保處指導、保發中心主辦之第十二屆「臺灣保險卓越獎」，自 2026 年 12 月 28 日起至 2027 年 4 月 9 日受理報名，參賽佐證資料以 114 至 115 年完成之業務為主，頒獎典禮訂於 2027 年 8 月 31 日舉行。\n獎項分為團體獎（保戶服務、人才培訓、資訊應用、風險管理、公益關懷、商品創新等）、政策推展卓越獎 6 項（微型保險、保障型商品、住宅地震保險、強制車險、資訊安全及新興風險保障商品）與個人「終身成就卓越獎」。", "sources": [{"label": "工商時報（2026/12/28）", "url": "https://www.ctee.com.tw/news/20261228700252-439901"}, {"label": "工商時報（2026/12/23）", "url": "https://www.ctee.com.tw/news/20261223702054-430305"}]}, {"id": "E7", "cat_order": 5, "category": "其他保險產業新聞", "cat_full": "5. 其他保險產業新聞", "title": "法巴人壽擴大 9 項電子單據並推點數活動", "date": "2026/12/23", "summary": "申辦電子化扣款授權與電子單據最高贈 500 點 LINE Points，活動至 2027 年 2 月 28 日。", "src_short": "經濟日報（2026/12/23）", "body_html": "<p>法國巴黎人壽即日起至 2027 年 2 月 28 日止，針對同一有效保單同時完成申辦「電子化扣款授權」（較紙本縮短約 5 至 8 個工作天核印時間）與「電子單據」者，最高致贈 LINE Points 500 點。</p>\n                <p>本次新增 9 項電子單據通知項目，包含新契約首次投資通知書、繳費通知書、送金單、續扣通知書、保費自動墊繳憑證、續保通知書、保單借款／自動墊繳應繳利息通知書、保險金給付明細及通訊地址異動通知書。</p>", "body_text": "法國巴黎人壽即日起至 2027 年 2 月 28 日止，針對同一有效保單同時完成申辦「電子化扣款授權」（較紙本縮短約 5 至 8 個工作天核印時間）與「電子單據」者，最高致贈 LINE Points 500 點。\n本次新增 9 項電子單據通知項目，包含新契約首次投資通知書、繳費通知書、送金單、續扣通知書、保費自動墊繳憑證、續保通知書、保單借款／自動墊繳應繳利息通知書、保險金給付明細及通訊地址異動通知書。", "sources": [{"label": "經濟日報（2026/12/23）", "url": "https://money.udn.com/money/story/5613/9958076"}]}, {"id": "E8", "cat_order": 5, "category": "其他保險產業新聞", "cat_full": "5. 其他保險產業新聞", "title": "國泰人壽召集啟動「台灣保險大語言模型」", "date": "2026/12/23", "summary": "採「共創共享」開發模式，目前逾 30 家壽險、產險及再保險業者初步響應。", "src_short": "中時新聞網、聯合新聞網（2026/12/23）", "body_html": "<p>國泰人壽擔任召集單位啟動「台灣保險大語言模型」專案，透過「共創共享」共同開發及共享模型、語料與評測機制，減少業者重複投資。目前已有逾 30 家壽險、產險及再保險業者初步響應，後續將研議授權與長期維運機制，媒體報導首版預計於 2027 年第 4 季推出。</p>", "body_text": "國泰人壽擔任召集單位啟動「台灣保險大語言模型」專案，透過「共創共享」共同開發及共享模型、語料與評測機制，減少業者重複投資。目前已有逾 30 家壽險、產險及再保險業者初步響應，後續將研議授權與長期維運機制，媒體報導首版預計於 2027 年第 4 季推出。", "sources": [{"label": "中時新聞網（2026/12/23）", "url": "https://www.chinatimes.com/realtimenews/20261223003650-260410"}, {"label": "聯合新聞網（2026/12/23）", "url": "https://udn.com/news/story/7239/9958647"}]}];
+const CATEGORIES = ["保險業法規與監理動態", "通路銷售狀況與業績", "新商品上市與商品異動", "公司經營與財務", "其他保險產業新聞"];
+const PERIOD_DATES = ["2026/12/19", "2026/12/20", "2026/12/21", "2026/12/22", "2026/12/23", "2026/12/24", "2026/12/25", "2026/12/26", "2026/12/27", "2026/12/28"];
+
+const state = {
+  keyword: "",
+  category: "",
+  date: "",
+  sort: "desc",
+  expanded: new Set()
+};
+
+function esc(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
-['q','fcat','fdate','fco','sort'].forEach(id=>document.getElementById(id).addEventListener('input',render));
-document.getElementById('clear').onclick=()=>{['q','fcat','fdate','fco'].forEach(id=>document.getElementById(id).value='');document.getElementById('sort').value='cat';render()};
-document.querySelectorAll('.bar[data-cat]').forEach(b=>b.onclick=()=>{document.getElementById('fcat').value=b.dataset.cat;render()});
-render();
-</script></body></html>
+
+function getFiltered() {
+  const kw = state.keyword.trim().toLowerCase();
+  return EVENTS.filter(e => {
+    if (state.category && e.category !== state.category) return false;
+    if (state.date && e.date !== state.date) return false;
+    if (kw) {
+      const hay = (e.id + " " + e.title + " " + e.summary + " " + e.body_text + " " + e.src_short).toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+}
+
+function sortArr(arr) {
+  return arr.slice().sort((a, b) =>
+    state.sort === "asc"
+      ? a.date.localeCompare(b.date) || a.id.localeCompare(b.id)
+      : b.date.localeCompare(a.date) || a.id.localeCompare(b.id)
+  );
+}
+
+function renderKPIs() {
+  const grid = document.getElementById("kpiGrid");
+  const shortLabels = ["法規與監理", "通路與業績", "商品異動", "經營與財務", "其他產業"];
+  grid.innerHTML = CATEGORIES.map((cat, i) => {
+    const cnt = EVENTS.filter(e => e.category === cat).length;
+    const isTeal = i % 2 === 1;
+    const active = state.category === cat;
+    return `
+      <button type="button" data-cat="${esc(cat)}"
+        class="bg-white border border-slate-200 border-t-[3px] ${isTeal ? 'border-t-[#0f766e]' : 'border-t-[#1b365d]'} rounded-md px-3 py-2 text-center hover:shadow-sm transition ${active ? 'ring-2 ring-[#0f766e]' : ''}">
+        <div class="text-xl font-extrabold ${isTeal ? 'text-[#0f766e]' : 'text-[#1b365d]'}">${cnt}</div>
+        <div class="text-[11px] font-medium text-slate-600 mt-0.5">${shortLabels[i]}</div>
+      </button>
+    `;
+  }).join("");
+
+  grid.querySelectorAll("button[data-cat]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const c = btn.getAttribute("data-cat");
+      state.category = (state.category === c) ? "" : c;
+      document.getElementById("catFilter").value = state.category;
+      renderAll();
+    });
+  });
+}
+
+let dailyChartInst = null;
+function renderDailyChart() {
+  const labels = PERIOD_DATES.map(d => d.slice(5));
+  const data = PERIOD_DATES.map(d => EVENTS.filter(e => e.date === d).length);
+  const colors = PERIOD_DATES.map(d => state.date && state.date !== d ? "#cbd5e1" : "#0f766e");
+  const ctx = document.getElementById("dailyChart").getContext("2d");
+  if (dailyChartInst) dailyChartInst.destroy();
+  dailyChartInst = new Chart(ctx, {
+    type: "bar",
+    data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 4, maxBarThickness: 36 }] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1, precision: 0 } } },
+      onClick: (evt, elems) => {
+        if (!elems.length) return;
+        const clickedDate = PERIOD_DATES[elems[0].index];
+        state.date = (state.date === clickedDate) ? "" : clickedDate;
+        renderAll();
+      }
+    }
+  });
+  document.getElementById("clearDateChip").classList.toggle("hidden", !state.date);
+}
+
+function renderSummary(filtered) {
+  const box = document.getElementById("summaryContainer");
+  if (!filtered.length) {
+    box.innerHTML = `<div class="text-sm text-slate-500 py-6 text-center bg-white border border-slate-200 rounded-md">找不到符合條件的新聞事件。</div>`;
+    return;
+  }
+  let out = "";
+  CATEGORIES.forEach((cat, idx) => {
+    const items = sortArr(filtered.filter(e => e.category === cat));
+    if (!items.length) return;
+    out += `
+      <div>
+        <h3 class="text-sm sm:text-base font-bold text-[#1b365d] border-l-[3.5px] border-[#1b365d] pl-2.5 mb-2">${idx+1}. ${esc(cat)}</h3>
+        <div class="divide-y divide-slate-200 border-t border-b border-slate-200 bg-white">
+          ${items.map(e => `
+            <button type="button" data-jump="${e.id}" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-50 transition flex items-start gap-3">
+              <span class="shrink-0 bg-[#1b365d] text-white text-[11px] font-bold px-2 py-0.5 rounded mt-0.5 min-w-[30px] text-center">${e.id}</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                  <span class="text-sm font-bold text-slate-900">${esc(e.title)}</span>
+                  <span class="text-[11px] text-slate-400 whitespace-nowrap">${esc(e.date)} · ${esc(e.src_short)}</span>
+                </div>
+                <p class="text-xs sm:text-[13px] text-slate-600 mt-0.5 leading-relaxed">${esc(e.summary)}</p>
+              </div>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  });
+  box.innerHTML = out;
+  box.querySelectorAll("button[data-jump]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-jump");
+      state.expanded.add(id);
+      renderDetails(getFiltered());
+      const el = document.getElementById("detail-" + id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.classList.add("highlight-pulse");
+        setTimeout(() => el.classList.remove("highlight-pulse"), 1400);
+      }
+    });
+  });
+}
+
+function renderDetails(filtered) {
+  const box = document.getElementById("detailsContainer");
+  let out = "";
+  CATEGORIES.forEach((cat, idx) => {
+    const items = sortArr(filtered.filter(e => e.category === cat));
+    if (!items.length) return;
+    out += `
+      <div>
+        <h3 class="text-sm sm:text-base font-bold text-[#0f766e] border-l-[3.5px] border-[#0f766e] pl-2.5 mb-2">${idx+1}. ${esc(cat)}</h3>
+        <div class="divide-y divide-slate-200 border-t border-b border-slate-200 bg-white">
+          ${items.map(e => {
+            const open = state.expanded.has(e.id);
+            return `
+              <article id="detail-${e.id}" class="scroll-mt-4">
+                <button type="button" data-toggle="${e.id}" class="w-full text-left px-3.5 py-2.5 hover:bg-slate-50 transition flex items-center gap-3">
+                  <span class="shrink-0 bg-[#0f766e] text-white text-[11px] font-bold px-2 py-0.5 rounded min-w-[30px] text-center">${e.id}</span>
+                  <span class="text-sm sm:text-[15px] font-bold text-slate-900 flex-1">${esc(e.title)}</span>
+                  <span class="text-[11px] text-slate-400 hidden sm:inline">${esc(e.date)}</span>
+                  <span class="text-xs text-slate-500 shrink-0">${open ? "收合 ▲" : "展開 ▼"}</span>
+                </button>
+                ${open ? `
+                  <div class="px-4 sm:pl-14 sm:pr-5 pb-4 pt-1 text-sm text-slate-700 prose-story">
+                    ${e.body_html}
+                    <div class="text-xs text-slate-500 pt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span>來源：</span>
+                      ${e.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">${esc(s.label)}</a>`).join("、")}
+                      <a href="#part-summary" class="ml-auto text-slate-400 hover:text-slate-700">↑ 回到摘要</a>
+                    </div>
+                  </div>
+                ` : ""}
+              </article>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  });
+  box.innerHTML = out;
+  box.querySelectorAll("button[data-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-toggle");
+      if (state.expanded.has(id)) state.expanded.delete(id);
+      else state.expanded.add(id);
+      renderDetails(getFiltered());
+    });
+  });
+}
+
+function populateCatSelect() {
+  const sel = document.getElementById("catFilter");
+  CATEGORIES.forEach((c, i) => {
+    const opt = document.createElement("option");
+    opt.value = c;
+    opt.textContent = `${i+1}. ${c}`;
+    sel.appendChild(opt);
+  });
+}
+
+function renderAll() {
+  const filtered = getFiltered();
+  renderKPIs();
+  renderDailyChart();
+  renderSummary(filtered);
+  renderDetails(filtered);
+}
+
+document.getElementById("searchInput").addEventListener("input", e => { state.keyword = e.target.value; renderAll(); });
+document.getElementById("catFilter").addEventListener("change", e => { state.category = e.target.value; renderAll(); });
+document.getElementById("sortSelect").addEventListener("change", e => { state.sort = e.target.value; renderAll(); });
+document.getElementById("clearDateChip").addEventListener("click", () => { state.date = ""; renderAll(); });
+document.getElementById("clearBtn").addEventListener("click", () => {
+  state.keyword = ""; state.category = ""; state.date = ""; state.sort = "desc";
+  document.getElementById("searchInput").value = "";
+  document.getElementById("catFilter").value = "";
+  document.getElementById("sortSelect").value = "desc";
+  renderAll();
+});
+document.getElementById("expandAllBtn").addEventListener("click", () => {
+  getFiltered().forEach(e => state.expanded.add(e.id));
+  renderDetails(getFiltered());
+});
+document.getElementById("collapseAllBtn").addEventListener("click", () => {
+  state.expanded.clear();
+  renderDetails(getFiltered());
+});
+
+populateCatSelect();
+renderAll();
+</script>
+</body>
+</html>
